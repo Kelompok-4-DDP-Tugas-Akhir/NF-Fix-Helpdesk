@@ -175,3 +175,64 @@ def daftar_lokasi_unik(daftar_tiket):
     for tiket in daftar_tiket:
         lokasi_set.add(tiket.lokasi)
     return sorted(list(lokasi_set))
+
+def ubah_status_tiket(daftar_tiket, kode, status_baru):
+    """Mengubah status tiket dan mengembalikan tuple (berhasil, pesan)."""
+    if status_baru not in DAFTAR_STATUS:
+        return (False, "Status baru tidak valid.")
+    tiket = cari_tiket(daftar_tiket, kode)
+    if tiket is None:
+        kode_tampil = kode.strip()
+        if kode_tampil == "":
+            return (False, "Kode tiket tidak boleh kosong.")
+        return (False, "Kode tiket '" + kode_tampil + "' tidak ditemukan.")
+    if tiket.status == status_baru:
+        return (False, "Status tiket " + tiket.kode + " sudah " + status_baru + ".")
+    tiket.ubah_status(status_baru)
+    return (True, "Status tiket " + tiket.kode + " berhasil diubah menjadi " + status_baru + ".")
+
+def hitung_rekap_status(daftar_tiket):
+    """Menghitung jumlah tiket pada setiap status dalam bentuk dictionary."""
+    rekap = {}
+    for status in DAFTAR_STATUS:
+        rekap[status] = 0
+    for tiket in daftar_tiket:
+        if tiket.status in rekap:
+            rekap[tiket.status] = rekap[tiket.status] + 1
+    return rekap
+
+def hitung_estimasi_antrean(daftar_tiket_menunggu):
+    """Menghitung total estimasi jam antrean tiket Menunggu secara rekursif."""
+    # Kasus dasar: berhenti saat list sudah kosong
+    if len(daftar_tiket_menunggu) == 0:
+        return 0
+    tiket_pertama = daftar_tiket_menunggu[0]
+    sisa_tiket = daftar_tiket_menunggu[1:]
+    return tiket_pertama.estimasi_jam() + hitung_estimasi_antrean(sisa_tiket)
+
+def buat_data_awal():
+    """Membuat 7 tiket contoh awal dengan campuran kategori, status, dan lokasi."""
+    data_contoh = [
+        ("IT", 1, "Budi Santoso", "081234567890", "Lab Komputer 1", "Proyektor mati total saat praktikum berlangsung", 1, "Selesai", 30),
+        ("Sarpras", 2, "Siti Aminah", "082198765432", "Ruang 301", "AC bocor dan menetes ke meja mahasiswa", 1, "Diproses", 26),
+        ("IT", 3, "Andi Pratama", "085211223344", "Lab Komputer 2", "Koneksi Wi-Fi lambat di area belakang", 2, "Menunggu", 20),
+        ("Sarpras", 4, "Dewi Lestari", "081344556677", "Ruang Kelas 204", "Dua kursi mahasiswa goyang dan baut longgar", 2, "Menunggu", 16),
+        ("IT", 5, "Raka Wijaya", "087855667788", "Lobi Lantai 1", "Layar informasi jadwal tidak menyala sejak pagi", 1, "Menunggu", 10),
+        ("Sarpras", 6, "Putri Maharani", "089612345678", "Ruang 301", "Engsel pintu berbunyi keras saat dibuka", 1, "Menunggu", 6),
+        ("IT", 7, "Fajar Nugroho", "081987654321", "Lobi Lantai 1", "Printer layanan administrasi hasil cetak buram", 1, "Diproses", 4),
+    ]
+    zona_wib = timezone(timedelta(hours=7))
+    sekarang = datetime.now(zona_wib)
+    hasil = []
+    for kategori, nomor, nama, kontak, lokasi, deskripsi, unit, status, jam_lalu in data_contoh:
+        tiket = buat_tiket(kategori, nomor, nama, kontak, lokasi, deskripsi, unit)
+        waktu_masuk = (sekarang - timedelta(hours=jam_lalu)).strftime("%Y-%m-%d %H:%M")
+        tiket.waktu_lapor = waktu_masuk
+        tiket.riwayat = [("Menunggu", waktu_masuk)]
+        if status in ("Diproses", "Selesai"):
+            tiket.riwayat.append(("Diproses", (sekarang - timedelta(hours=jam_lalu - 2)).strftime("%Y-%m-%d %H:%M")))
+        if status == "Selesai":
+            tiket.riwayat.append(("Selesai", (sekarang - timedelta(hours=jam_lalu - 4)).strftime("%Y-%m-%d %H:%M")))
+        tiket.status = status
+        hasil.append(tiket)
+    return hasil

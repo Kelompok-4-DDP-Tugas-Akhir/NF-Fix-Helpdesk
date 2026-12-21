@@ -1,0 +1,125 @@
+/* === Dasar Halaman & Kontainer Utama === */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background-color: #F4F8FF; color: #0F2A5C; }
+[data-testid="stMainBlockContainer"], .block-container {
+    max-width: 1200px;
+    padding: 1.5rem 2rem 2rem 2rem;
+    margin: 0 auto;
+}
+
+/* === Banner Header === */
+.banner-nffix {
+    background: linear-gradient(135deg, #1E6FD9, #0D3B99);
+    color: #FFFFFF;
+    padding: 2rem 2.2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(13, 59, 153, 0.16);
+    margin-bottom: 1.4rem;
+}
+.banner-nffix h1 { color: #FFFFFF; font-size: 2.1rem; font-weight: 700; margin: 0 0 0.4rem 0; line-height: 1.2; }
+.banner-nffix p { color: #E8F0FF; font-size: 1rem; margin: 0; }
+
+/* === Tab Navigasi (Streamlit 1.68 React Aria) === */
+[data-testid="stTabs"] .react-aria-TabList, [data-testid="stTabs"] [role="tablist"] {
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid #D6E4FF;
+}
+[data-testid="stTab"] { color: #4A608A; font-weight: 600; white-space: nowrap; }
+[data-testid="stTab"][aria-selected="true"], [data-testid="stTab"][data-selected="true"] {
+    color: #1565C0;
+    border-bottom: 3px solid #1565C0;
+}
+[data-testid="stTab"] .react-aria-SelectionIndicator { background-color: #1565C0; }
+
+/* === Kartu Form Putih === */
+[data-testid="stForm"] {
+    background-color: #FFFFFF;
+    border: 1px solid #D6E4FF;
+    border-radius: 18px;
+    padding: 1.8rem;
+    box-shadow: 0 4px 14px rgba(15, 42, 92, 0.06);
+}
+
+/* === Field Input, Selectbox, Number Input & Text Area === */
+[data-testid="stTextInputRootElement"],
+[data-testid="stTextAreaRootElement"],
+[data-testid="stNumberInputContainer"],
+[data-testid="stSelectbox"] .react-aria-Group {
+    background-color: #E8F0FF;
+    border: 1px solid #C9DAFF;
+    border-radius: 10px;
+    color: #0F2A5C;
+}
+[data-testid="stTextInputRootElement"] input,
+[data-testid="stTextAreaRootElement"] textarea,
+[data-testid="stNumberInputContainer"] input,
+[data-testid="stSelectbox"] input { background-color: transparent; color: #0F2A5C; }
+[data-testid="stTextInputRootElement"] input::placeholder,
+[data-testid="stTextAreaRootElement"] textarea::placeholder { color: #5A6E8C; }
+[data-testid="stNumberInputStepDown"], [data-testid="stNumberInputStepUp"] { background-color: transparent; color: #0F2A5C; }
+
+/* === Tombol Utama (Biru) & Sekunder (Putih Border Biru) === */
+button[data-testid="stBaseButton-primary"], button[data-testid="stBaseButton-primaryFormSubmit"],
+button[kind="primary"], button[kind="primaryFormSubmit"], [data-testid="stFormSubmitButton"] button {
+    background-color: #1565C0;
+    color: #FFFFFF;
+    border: 1px solid #1565C0;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+}
+button[data-testid="stBaseButton-primary"]:hover, button[data-testid="stBaseButton-primaryFormSubmit"]:hover,
+button[kind="primary"]:hover, button[kind="primaryFormSubmit"]:hover, [data-testid="stFormSubmitButton"] button:hover {
+    background-color: #0D47A1;
+    border-color: #0D47A1;
+    color: #FFFFFF;
+}
+button[data-testid="stBaseButton-secondary"], button[kind="secondary"] {
+    background-color: #FFFFFF;
+    color: #1565C0;
+    border: 1px solid #1565C0;
+    border-radius: 10px;
+    font-weight: 600;
+}
+button[data-testid="stBaseButton-secondary"]:hover, button[kind="secondary"]:hover {
+    background-color: #E8F0FF;
+    color: #0D47A1;
+    border-color: #0D47A1;
+}
+
+/* === Kartu Metric, Detail Tiket & Badge Status/Prioritas === */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #D6E4FF;
+    border-left: 5px solid #1565C0;
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 3px 10px rgba(15, 42, 92, 0.06);
+}
+.kartu-putih {
+    background-color: #FFFFFF;
+    color: #0F2A5C;
+    border: 1px solid #D6E4FF;
+    border-left: 5px solid #1565C0;
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.8rem;
+    box-shadow: 0 3px 10px rgba(15, 42, 92, 0.05);
+}
+.badge { display: inline-block; padding: 0.18rem 0.65rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-left: 0.35rem; }
+.badge-menunggu { background-color: #FFF3CD; color: #8A6D00; }
+.badge-diproses { background-color: #D6E4FF; color: #1565C0; }
+.badge-selesai { background-color: #D4EDDA; color: #1E7B34; }
+.badge-tinggi { background-color: #FFE0E3; color: #B02A37; }
+.badge-sedang { background-color: #FFE8CC; color: #9A5200; }
+.badge-rendah { background-color: #D4EDDA; color: #1E7B34; }
+
+/* === Footer & Responsif HP (<= 640px) === */
+.footer-nffix { text-align: center; color: #5A6E8C; font-size: 0.85rem; margin-top: 2.2rem; padding-top: 0.9rem; border-top: 1px solid #D6E4FF; }
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"], .block-container { padding: 1rem 0.9rem 1.5rem 0.9rem; }
+    .banner-nffix { padding: 1.35rem 1.2rem; border-radius: 16px; }
+    .banner-nffix h1 { font-size: 1.55rem; }
+    [data-testid="stForm"] { padding: 1.1rem; }
+    [data-testid="stMetric"] { padding: 0.75rem 0.85rem; }
+}

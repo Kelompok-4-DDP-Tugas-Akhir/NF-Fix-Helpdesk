@@ -111,3 +111,40 @@ def buat_tiket(kategori, nomor, nama, kontak, lokasi, deskripsi, jumlah_unit):
     if kategori == "IT":
         return TiketIT(kode, nama_bersih, kontak_bersih, lokasi_bersih, deskripsi_bersih, jumlah_unit, prioritas)
     return TiketSarpras(kode, nama_bersih, kontak_bersih, lokasi_bersih, deskripsi_bersih, jumlah_unit, prioritas)
+
+
+# Bagian: Razip Adi Pratama
+def validasi_input(nama, kontak, lokasi, deskripsi):
+    """Memvalidasi input formulir laporan dan mengembalikan list pesan error."""
+    pesan_error = []
+    if nama.strip() == "":
+        pesan_error.append("Nama pelapor tidak boleh kosong.")
+    kontak_bersih = kontak.strip()
+    if kontak_bersih == "":
+        pesan_error.append("Kontak (No. HP/WA) tidak boleh kosong.")
+    elif not kontak_bersih.isdigit():
+        pesan_error.append("Kontak hanya boleh berisi angka.")
+    elif len(kontak_bersih) < 10 or len(kontak_bersih) > 13:
+        pesan_error.append("Kontak harus terdiri dari 10 sampai 13 digit.")
+    if lokasi.strip() == "":
+        pesan_error.append("Lokasi ruangan tidak boleh kosong.")
+    deskripsi_bersih = deskripsi.strip()
+    if deskripsi_bersih == "":
+        pesan_error.append("Deskripsi kerusakan tidak boleh kosong.")
+    elif len(deskripsi_bersih) < 10:
+        pesan_error.append("Deskripsi kerusakan minimal 10 karakter.")
+    return pesan_error
+
+
+def tentukan_prioritas(deskripsi, lokasi):
+    """Menentukan prioritas Tinggi, Sedang, atau Rendah dari deskripsi dan lokasi."""
+    deskripsi_kecil = deskripsi.lower()
+    lokasi_kecil = lokasi.lower()
+    # Cek kata mendesak satu per satu menggunakan perulangan
+    for kata in KATA_URGENT:
+        if kata in deskripsi_kecil:
+            return "Tinggi"
+    # Jika bukan urgent tetapi di ruang lab atau kelas, prioritas Sedang
+    if "lab" in lokasi_kecil or "kelas" in lokasi_kecil:
+        return "Sedang"
+    return "Rendah"

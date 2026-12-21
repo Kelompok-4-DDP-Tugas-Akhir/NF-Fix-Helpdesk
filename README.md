@@ -14,8 +14,8 @@ Selama ini laporan kerusakan fasilitas kampus (seperti proyektor mati, AC bocor,
 
 ## Tautan Aplikasi
 
-- **Aplikasi Live (Streamlit Cloud):** `https://placeholder-nf-fix.streamlit.app` *(ganti setelah deploy)*
-- **Repositori GitHub:** `https://github.com/placeholder/nf-fix-helpdesk` *(ganti sesuai repo publik)*
+- **Aplikasi Live (Streamlit Cloud):** `https://nf-fix.streamlit.app/` *(ganti setelah deploy)*
+- **Repositori GitHub:** `https://github.com/Kelompok-4-DDP-Tugas-Akhir/NF-Fix-Helpdesk`
 
 
 ## Cara Pakai

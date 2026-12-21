@@ -147,3 +147,31 @@ def tentukan_prioritas(deskripsi, lokasi):
     if "lab" in lokasi_kecil or "kelas" in lokasi_kecil:
         return "Sedang"
     return "Rendah"
+
+def cari_tiket(daftar_tiket, kode):
+    """Mencari objek tiket berdasarkan kode dengan perulangan (None jika tidak ada)."""
+    kode_cari = kode.strip().upper()
+    if kode_cari == "":
+        return None
+    for tiket in daftar_tiket:
+        if tiket.kode.upper() == kode_cari:
+            return tiket
+    return None
+
+def filter_tiket(daftar_tiket, kategori, status, lokasi):
+    """Menyaring daftar tiket berdasarkan kategori, status, dan lokasi."""
+    hasil = []
+    for tiket in daftar_tiket:
+        cocok_kategori = kategori == "Semua" or tiket.kategori == kategori
+        cocok_status = status == "Semua" or tiket.status == status
+        cocok_lokasi = lokasi == "Semua" or tiket.lokasi == lokasi
+        if cocok_kategori and cocok_status and cocok_lokasi:
+            hasil.append(tiket)
+    return hasil
+
+def daftar_lokasi_unik(daftar_tiket):
+    """Mengambil lokasi unik menggunakan set lalu mengembalikannya sebagai list terurut."""
+    lokasi_set = set()
+    for tiket in daftar_tiket:
+        lokasi_set.add(tiket.lokasi)
+    return sorted(list(lokasi_set))

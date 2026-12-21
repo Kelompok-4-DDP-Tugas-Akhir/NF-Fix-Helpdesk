@@ -113,7 +113,6 @@ def buat_tiket(kategori, nomor, nama, kontak, lokasi, deskripsi, jumlah_unit):
     return TiketSarpras(kode, nama_bersih, kontak_bersih, lokasi_bersih, deskripsi_bersih, jumlah_unit, prioritas)
 
 
-# Bagian: Razip Adi Pratama
 def validasi_input(nama, kontak, lokasi, deskripsi):
     """Memvalidasi input formulir laporan dan mengembalikan list pesan error."""
     pesan_error = []
